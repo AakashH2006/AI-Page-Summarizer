@@ -46,9 +46,4 @@ icons/           - toolbar icons
 - **API calls:** Manifest V3 extensions with declared `host_permissions` bypass normal CORS restrictions for those domains, so the popup can call `api.anthropic.com` or `api.openai.com` directly — no background server needed.
 - **Default models:** `claude-haiku-4-5-20251001` (Anthropic) and `gpt-5.4-mini` (OpenAI) — fast and cheap, good for summarization. You can override either in Settings -> Advanced.
 
-## Ideas to extend it
 
-- Add a word/sentence-count slider to control summary length.
-- Cache summaries per-URL in `chrome.storage.local` so re-opening the popup on the same page doesn't re-call the API.
-- Add a keyboard shortcut (`chrome.commands`) to trigger summarization without opening the popup.
-- Highlight the extracted text on the page (content script + CSS) so you can see exactly what got fed to the model — handy for debugging the extraction heuristic on weird sites.
