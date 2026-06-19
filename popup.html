@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AI Page Summarizer</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="prompt">
+        <span class="prompt-user">summarizer</span><span class="prompt-at">@</span><span class="prompt-host">brave</span><span class="prompt-colon">:~$</span>
+      </div>
+      <button id="settingsToggle" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section id="settingsPanel" class="settings-panel hidden">
+      <div class="field-row">
+        <label for="provider">Provider</label>
+        <select id="provider">
+          <option value="anthropic">Claude (Anthropic)</option>
+          <option value="openai">GPT (OpenAI)</option>
+          <option value="gemini">Gemini (Google)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="apiKey">API key</label>
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" />
+      </div>
+      <details class="advanced">
+        <summary>Advanced</summary>
+        <div class="field-row">
+          <label for="model">Model</label>
+          <input id="model" type="text" spellcheck="false" />
+        </div>
+        <p class="hint">Override the model ID used for summarization. Leave the defaults unless you know what you're changing.</p>
+      </details>
+      <div class="settings-actions">
+        <span id="saveStatus" class="save-status"></span>
+        <button id="saveSettings" class="btn btn-secondary">Save</button>
+      </div>
+      <p class="hint key-note">Your key is stored only in this browser's local extension storage. It's sent directly to the provider's API, never anywhere else.</p>
+    </section>
+
+    <main class="main">
+      <button id="summarizeBtn" class="btn btn-primary run-btn">
+        <span class="run-symbol">▶</span> Summarize this page
+      </button>
+
+      <div id="log" class="log"></div>
+
+      <div id="result" class="result hidden">
+        <div class="result-header">
+          <span class="result-title" id="pageTitle"></span>
+        </div>
+        <div class="stat-line" id="statLine"></div>
+        <div class="output-card">
+          <div class="output-label">OUTPUT</div>
+          <div id="summaryBody" class="summary-body"></div>
+        </div>
+        <button id="copyBtn" class="btn btn-secondary copy-btn">Copy summary</button>
+      </div>
+
+      <div id="errorBox" class="error-box hidden"></div>
+    </main>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
